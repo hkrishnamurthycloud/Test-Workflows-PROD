@@ -9,10 +9,11 @@ on:
       - '**'
 
 jobs:
- linuxEc2:
-    steps:
-    - name: hello
-      uses: docker://alpine:3
-      shell: sh
-      run: |
-        echo "Hello, world! I'm $(whoami) on $(hostname)"
+    build:
+      runs-on: linuxEc2
+      steps:
+       -  name: hello
+          uses: docker://alpine:3
+          shell: sh
+          run: |
+             echo "Hello, world! I'm $(whoami) on $(hostname)"
